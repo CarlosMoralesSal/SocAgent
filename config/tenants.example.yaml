@@ -1,0 +1,42 @@
+# Copia este fichero a config/tenants.yaml (ignorado por git) y ajusta cada cliente.
+# Las credenciales nunca van aquí: secret_ref apunta a AWS Secrets Manager.
+tenants:
+  - tenant_id: acme
+    name: ACME S.A.
+    shadow_mode: true          # en modo sombra no se crean tickets reales
+    has_cmdb: false
+    scanner:
+      kind: qualys
+      base_url: https://qualysapi.qg2.apps.qualys.eu
+      secret_ref: socagent/acme/qualys        # {"username": "...", "password": "..."}
+    ticketing:
+      kind: jira
+      base_url: https://acme.atlassian.net
+      secret_ref: socagent/acme/jira          # {"email": "...", "api_token": "..."}
+      project_key: SEC
+    sla_days: {critical: 7, high: 30, medium: 90, low: 180}
+    criticality_rules:
+      - match_hostname_regex: "^(dc|ad)[0-9-]"
+        criticality: 5
+        reason: controlador de dominio
+      - match_hostname_regex: "(sql|ora|db)"
+        criticality: 4
+        reason: servidor de base de datos
+      - match_ip_cidr: 10.50.0.0/16
+        criticality: 4
+        reason: red de producción
+    confirmed_criticality: {}
+
+  - tenant_id: globex
+    name: Globex
+    shadow_mode: true
+    has_cmdb: true
+    scanner:
+      kind: qualys
+      base_url: https://qualysapi.qualys.com
+      secret_ref: socagent/globex/qualys
+    ticketing:
+      kind: servicenow
+      base_url: https://globex.service-now.com
+      secret_ref: socagent/globex/servicenow  # {"username": "...", "password": "..."}
+      table: incident

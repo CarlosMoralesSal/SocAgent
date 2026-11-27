@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<HOST_LIST_VM_DETECTION_OUTPUT>
+  <RESPONSE>
+    <DATETIME>2026-11-27T10:00:00Z</DATETIME>
+    <HOST_LIST>
+      <HOST>
+        <ID>1001</ID>
+        <IP>203.0.113.10</IP>
+        <OS>Windows Server 2019</OS>
+        <DNS>web01.acme.local</DNS>
+        <TAGS>
+          <TAG><TAG_ID>1</TAG_ID><NAME>Internet Facing</NAME></TAG>
+        </TAGS>
+        <DETECTION_LIST>
+          <DETECTION>
+            <QID>91001</QID><TYPE>Confirmed</TYPE><SEVERITY>5</SEVERITY><STATUS>Active</STATUS>
+            <RESULTS>Version vulnerable detectada</RESULTS>
+            <FIRST_FOUND_DATETIME>2026-10-01T08:00:00Z</FIRST_FOUND_DATETIME>
+            <LAST_FOUND_DATETIME>2026-11-26T08:00:00Z</LAST_FOUND_DATETIME>
+          </DETECTION>
+          <DETECTION>
+            <QID>45001</QID><TYPE>Info</TYPE><SEVERITY>1</SEVERITY><STATUS>Active</STATUS>
+          </DETECTION>
+        </DETECTION_LIST>
+      </HOST>
+    </HOST_LIST>
+    <WARNING>
+      <CODE>1980</CODE>
+      <TEXT>1 record limit exceeded. Use URL to get next batch of results.</TEXT>
+      <URL>https://qualysapi.example/api/2.0/fo/asset/host/vm/detection/?action=list&amp;id_min=1002</URL>
+    </WARNING>
+  </RESPONSE>
+</HOST_LIST_VM_DETECTION_OUTPUT>

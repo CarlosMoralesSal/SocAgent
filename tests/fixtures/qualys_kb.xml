@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<KNOWLEDGE_BASE_VULN_LIST_OUTPUT>
+  <RESPONSE>
+    <VULN_LIST>
+      <VULN>
+        <QID>91001</QID>
+        <VULN_TYPE>Vulnerability</VULN_TYPE>
+        <SEVERITY_LEVEL>5</SEVERITY_LEVEL>
+        <TITLE>Ejemplo: ejecución remota de código en servicio web</TITLE>
+        <CVE_LIST><CVE><ID>CVE-2099-0001</ID></CVE><CVE><ID>CVE-2099-0002</ID></CVE></CVE_LIST>
+        <SOLUTION>Actualizar el servicio a la versión corregida publicada por el fabricante.</SOLUTION>
+        <CVSS_V3><BASE>9.8</BASE></CVSS_V3>
+        <CORRELATION><EXPLOITS><EXPLT_SRC><SRC_NAME>Ejemplo</SRC_NAME></EXPLT_SRC></EXPLOITS></CORRELATION>
+      </VULN>
+      <VULN>
+        <QID>38001</QID>
+        <TITLE>Ejemplo: cifrado TLS débil</TITLE>
+        <CVE_LIST><CVE><ID>CVE-2099-0100</ID></CVE></CVE_LIST>
+        <SOLUTION>Deshabilitar suites de cifrado débiles.</SOLUTION>
+        <CVSS><BASE>5.0 (AV:N/AC:L/Au:N/C:P/I:N/A:N)</BASE></CVSS>
+      </VULN>
+    </VULN_LIST>
+  </RESPONSE>
+</KNOWLEDGE_BASE_VULN_LIST_OUTPUT>

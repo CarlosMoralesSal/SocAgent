@@ -1,0 +1,97 @@
+"""Registro de clientes (tenants).
+
+Cada cliente declara qué escáner y qué sistema de tickets usa, dónde están sus
+credenciales (ruta en AWS Secrets Manager, nunca el secreto en claro), su SLA
+de remediación y sus reglas de criticidad para cuando no hay CMDB.
+"""
+
+from __future__ import annotations
+
+from enum import StrEnum
+from pathlib import Path
+
+import yaml
+from pydantic import BaseModel, Field
+
+
+class ScannerKind(StrEnum):
+    QUALYS = "qualys"
+    TENABLE = "tenable"
+
+
+class TicketingKind(StrEnum):
+    JIRA = "jira"
+    SERVICENOW = "servicenow"
+    NONE = "none"
+
+
+class RiskTier(StrEnum):
+    CRITICAL = "critical"
+    HIGH = "high"
+    MEDIUM = "medium"
+    LOW = "low"
+
+
+class ScannerConfig(BaseModel):
+    kind: ScannerKind
+    base_url: str
+    secret_ref: str  # p. ej. "arn:aws:secretsmanager:...:secret:socagent/acme/qualys"
+
+
+class TicketingConfig(BaseModel):
+    kind: TicketingKind = TicketingKind.NONE
+    base_url: str | None = None
+    secret_ref: str | None = None
+    project_key: str | None = None  # Jira
+    table: str | None = None  # ServiceNow (incident, sn_vul_vulnerable_item...)
+
+
+class CriticalityRule(BaseModel):
+    """Regla para inferir criticidad cuando el cliente no tiene CMDB."""
+
+    match_hostname_regex: str | None = None
+    match_ip_cidr: str | None = None
+    match_os_regex: str | None = None
+    match_tag: str | None = None
+    criticality: int = Field(ge=1, le=5)
+    reason: str
+
+
+class TenantConfig(BaseModel):
+    tenant_id: str
+    name: str
+    scanner: ScannerConfig
+    ticketing: TicketingConfig = TicketingConfig()
+    has_cmdb: bool = False
+    # Días para remediar según nivel de riesgo.
+    sla_days: dict[RiskTier, int] = Field(
+        default_factory=lambda: {
+            RiskTier.CRITICAL: 7,
+            RiskTier.HIGH: 30,
+            RiskTier.MEDIUM: 90,
+            RiskTier.LOW: 180,
+        }
+    )
+    criticality_rules: list[CriticalityRule] = Field(default_factory=list)
+    # Criticidades ya confirmadas por el cliente: asset_id -> 1..5
+    confirmed_criticality: dict[str, int] = Field(default_factory=dict)
+    shadow_mode: bool = True  # en modo sombra no se crean tickets reales
+
+
+class TenantRegistry:
+    def __init__(self, tenants: list[TenantConfig]) -> None:
+        self._by_id = {t.tenant_id: t for t in tenants}
+
+    @classmethod
+    def from_yaml(cls, path: str | Path) -> "TenantRegistry":
+        data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+        return cls([TenantConfig.model_validate(t) for t in data.get("tenants", [])])
+
+    def get(self, tenant_id: str) -> TenantConfig:
+        try:
+            return self._by_id[tenant_id]
+        except KeyError as exc:
+            raise KeyError(f"Cliente desconocido: {tenant_id}") from exc
+
+    def all(self) -> list[TenantConfig]:
+        return list(self._by_id.values())
