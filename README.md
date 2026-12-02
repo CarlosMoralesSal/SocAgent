@@ -4,8 +4,14 @@ SOC agéntico modular para un SOC multicliente. Los agentes de IA hacen el traba
 repetitivo y el analista decide. Diseño completo:
 [SOC Agéntico: arquitectura modular](https://claude.ai/artifact/ChQ7i18ZmcYmTx4bSjRTcx).
 
-Este repositorio empieza por el **módulo M10, gestión de vulnerabilidades**, y por la
-base común que reutilizarán el resto de módulos.
+Módulos disponibles:
+
+- **M10, gestión de vulnerabilidades** (escáner Qualys → priorización → tickets).
+- **Análisis de vulnerabilidades por inventario tecnológico** (`socagent techvuln`):
+  inventario desde Splunk y CrowdStrike Falcon, CVE por tecnología, PoC públicos y
+  mitigaciones a consensuar. Detalle en [`src/socagent/techvuln/README.md`](src/socagent/techvuln/README.md).
+
+Y la base común que reutilizarán el resto de módulos.
 
 ## Qué hace el módulo M10
 
@@ -50,6 +56,15 @@ src/socagent/
     prioritizer.py   agente priorizador
     remediation.py   agente de remediación y texto del ticket
     pipeline.py      flujo completo e informe
+  techvuln/          vulnerabilidades por inventario tecnológico (Splunk + Falcon)
+    sources/         splunk.py (API REST), falcon.py (Discover + Spotlight)
+    consolidate.py   deduplicación de activos y elección de versión
+    cpe.py, nvd.py   producto -> CPE -> CVE con rangos de versión
+    exploits.py      PoC/exploits públicos (solo referencias) y su fiabilidad
+    analysis.py      reconciliación con Spotlight, KEV/EPSS y prioridad
+    agent.py         recomendaciones y resumen ejecutivo (Bedrock), validados
+    prompts/         prompt del agente analista de vulnerabilidades
+    report.py        informe Markdown y JSON
   cli.py
 config/tenants.example.yaml
 ```
@@ -68,6 +83,12 @@ socagent vuln run --tenants config/tenants.yaml --tenant acme --report acme.md
 socagent vuln run --tenants config/tenants.yaml --tenant acme --no-llm      # solo reglas
 ```
 
+Análisis por inventario tecnológico (Splunk + Falcon):
+
+```bash
+socagent techvuln run --tenants config/tenants.yaml --tenant acme --report acme-tec.md --json acme-tec.json
+```
+
 Para crear tickets reales hay que poner `shadow_mode: false` en la ficha del cliente **y**
 pasar `--live-tickets`.
 
@@ -81,5 +102,7 @@ pytest
 
 - Adaptador de Tenable.
 - Correlación con Splunk y Falcon NG-SIEM para detectar explotación activa (`vuln.exploitation.suspected`).
+- techvuln: flujo de aprobación analista + cliente (hoy el estado viaja en el JSON) y
+  envío de las recomendaciones aprobadas al módulo de tickets de M10.
 - Verificación de cierre y excepciones consensuadas con el cliente.
 - Bus sobre NATS JetStream y persistencia en PostgreSQL.

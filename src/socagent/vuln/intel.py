@@ -30,6 +30,14 @@ class ThreatIntel(Protocol):
     def context_for(self, cves: Iterable[str]) -> ThreatContext: ...
 
 
+class PerCveIntel(Protocol):
+    """Contexto por CVE individual (lo usa el análisis por tecnología)."""
+
+    def context_by_cve(self, cves: Iterable[str]) -> dict[str, ThreatContext]: ...
+
+    def kev_record(self, cve: str) -> dict | None: ...
+
+
 class PublicThreatIntel:
     def __init__(
         self,
@@ -78,6 +86,14 @@ class PublicThreatIntel:
             kev_due_date=min(due_dates, default=None),
         )
 
+    def context_by_cve(self, cves: Iterable[str]) -> dict[str, ThreatContext]:
+        cves = sorted(set(cves))
+        self.prefetch(cves)
+        return {c: self.context_for([c]) for c in cves}
+
+    def kev_record(self, cve: str) -> dict | None:
+        return self._kev_catalog().get(cve)
+
     def _kev_catalog(self) -> dict[str, dict]:
         if self._kev is not None:
             return self._kev
@@ -101,8 +117,17 @@ class PublicThreatIntel:
 class StaticThreatIntel:
     """Para tests y laboratorio: contexto fijo por CVE."""
 
-    def __init__(self, by_cve: dict[str, ThreatContext]) -> None:
+    def __init__(
+        self, by_cve: dict[str, ThreatContext], kev_records: dict[str, dict] | None = None
+    ) -> None:
         self._by_cve = by_cve
+        self._kev_records = kev_records or {}
+
+    def context_by_cve(self, cves: Iterable[str]) -> dict[str, ThreatContext]:
+        return {c: self._by_cve.get(c, ThreatContext()) for c in set(cves)}
+
+    def kev_record(self, cve: str) -> dict | None:
+        return self._kev_records.get(cve)
 
     def context_for(self, cves: Iterable[str]) -> ThreatContext:
         ctxs = [self._by_cve[c] for c in cves if c in self._by_cve]

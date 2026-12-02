@@ -24,6 +24,10 @@ class EventType(StrEnum):
     VULN_REMEDIATION_PROPOSED = "vuln.remediation.proposed"
     VULN_EXCEPTION_REQUESTED = "vuln.exception.requested"
     VULN_VERIFIED = "vuln.verified"
+    # Análisis de vulnerabilidades por inventario tecnológico (Splunk + Falcon)
+    TECH_INVENTORY_BUILT = "vuln.tech.inventory.built"
+    TECH_VULNS_ANALYZED = "vuln.tech.analyzed"
+    TECH_MITIGATION_PROPOSED = "vuln.tech.mitigation.proposed"
 
 
 class TLP(StrEnum):

@@ -26,6 +26,30 @@ tenants:
         criticality: 4
         reason: red de producción
     confirmed_criticality: {}
+    # Análisis de vulnerabilidades por inventario tecnológico (socagent techvuln run)
+    inventory:
+      splunk:
+        base_url: https://splunk.acme.local:8089   # API REST (puerto de gestión)
+        secret_ref: socagent/acme/splunk           # {"token": "..."} o {"username": "...", "password": "..."}
+        verify_tls: true                           # o ruta al bundle de la CA interna
+        earliest: -7d
+        params:                                    # marcadores de las búsquedas por defecto
+          index_windows: windows
+          index_unix: os
+          asset_lookup: asset_lookup_by_str
+        extra_searches:                            # opcional: fuentes propias del cliente
+          - name: osquery_programas
+            kind: software
+            spl: >-
+              search index=osquery name=pack_inventory_programs
+              | stats latest(columns.version) as version latest(columns.publisher) as vendor
+                max(_time) as last_seen by host columns.name
+              | rename columns.name as product
+      falcon:
+        base_url: https://api.eu-1.crowdstrike.com
+        secret_ref: socagent/acme/falcon           # {"client_id": "...", "client_secret": "..."}
+        member_cid: null                           # CID hijo si la API key es del CID padre (Flight Control)
+        lookback_days: 30
 
   - tenant_id: globex
     name: Globex

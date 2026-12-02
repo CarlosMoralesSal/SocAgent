@@ -1,0 +1,70 @@
+# Mapeo curado producto normalizado -> vendor:product del diccionario CPE de NVD.
+# `products`: nombres de producto ya normalizados (normalize.norm_product) o
+# nombres de paquete Linux. `vendors`: opcional; si se indica, también debe coincidir.
+# Ampliar con cada producto que aparezca en "Tecnologías sin CPE" del informe.
+- {products: [chrome, google chrome], cpe: "google:chrome"}
+- {products: [edge, microsoft edge], vendors: [microsoft], cpe: "microsoft:edge_chromium"}
+- {products: [firefox, mozilla firefox], cpe: "mozilla:firefox"}
+- {products: [firefox esr, mozilla firefox esr], cpe: "mozilla:firefox_esr"}
+- {products: [thunderbird, mozilla thunderbird], cpe: "mozilla:thunderbird"}
+- {products: [7-zip], cpe: "7-zip:7-zip"}
+- {products: [winrar], cpe: "rarlab:winrar"}
+- {products: [notepad++], cpe: "notepad-plus-plus:notepad\\+\\+"}
+- {products: [putty], cpe: "putty:putty"}
+- {products: [winscp], cpe: "winscp:winscp"}
+- {products: [filezilla client, filezilla], cpe: "filezilla-project:filezilla_client"}
+- {products: [vlc media player, vlc], cpe: "videolan:vlc_media_player"}
+- {products: [adobe acrobat reader dc, acrobat reader dc, adobe acrobat reader, acrobat reader], cpe: "adobe:acrobat_reader_dc"}
+- {products: [adobe acrobat dc, acrobat dc], cpe: "adobe:acrobat_dc"}
+- {products: [zoom, zoom workplace], cpe: "zoom:meetings"}
+- {products: [wireshark], cpe: "wireshark:wireshark"}
+- {products: [git, git for windows], cpe: "git-scm:git"}
+- {products: [node.js, nodejs], cpe: "nodejs:node.js"}
+- {products: [python, python3], cpe: "python:python"}
+- {products: [java 8 update, java, jre, oracle java], vendors: [oracle], cpe: "oracle:jre"}
+- {products: [openjdk, java-11-openjdk, java-17-openjdk, java-1.8.0-openjdk], cpe: "oracle:openjdk"}
+- {products: [keepass, keepass password safe], cpe: "keepass:keepass"}
+- {products: [teamviewer], cpe: "teamviewer:teamviewer"}
+- {products: [anydesk], cpe: "anydesk:anydesk"}
+- {products: [citrix workspace], cpe: "citrix:workspace"}
+- {products: [vmware tools], cpe: "vmware:tools"}
+- {products: [microsoft teams, teams], vendors: [microsoft], cpe: "microsoft:teams"}
+- {products: [libreoffice], cpe: "libreoffice:libreoffice"}
+- {products: [forticlient, forticlient vpn], cpe: "fortinet:forticlient"}
+- {products: [globalprotect], cpe: "paloaltonetworks:globalprotect"}
+- {products: [veeam backup & replication], cpe: "veeam:backup_\\&_replication"}
+- {products: [microsoft sql server, sql server], vendors: [microsoft], cpe: "microsoft:sql_server"}
+- {products: [mysql server, mysql, mysql-server, mysql-community-server], cpe: "oracle:mysql"}
+- {products: [postgresql, postgresql-server, postgresql server], cpe: "postgresql:postgresql"}
+- {products: [mariadb, mariadb-server], cpe: "mariadb:mariadb"}
+- {products: [apache http server, httpd, apache2], cpe: "apache:http_server"}
+- {products: [apache tomcat, tomcat, tomcat9, tomcat10], cpe: "apache:tomcat"}
+- {products: [nginx], cpe: "f5:nginx"}
+- {products: [openssl, openssl-libs, libssl3, libssl1.1], cpe: "openssl:openssl"}
+- {products: [openssh, openssh-server, openssh-client, openssh-clients], cpe: "openbsd:openssh"}
+- {products: [sudo], cpe: "sudo_project:sudo"}
+- {products: [bash], cpe: "gnu:bash"}
+- {products: [glibc, libc6], cpe: "gnu:glibc"}
+- {products: [curl, libcurl, libcurl4], cpe: "haxx:curl"}
+- {products: [xz, xz-utils, xz-libs, liblzma5], cpe: "tukaani:xz"}
+- {products: [polkit, policykit-1], cpe: "polkit_project:polkit"}
+- {products: [samba], cpe: "samba:samba"}
+- {products: [bind, bind9], cpe: "isc:bind"}
+- {products: [docker, docker-ce, docker engine], cpe: "docker:docker"}
+- {products: [containerd], cpe: "linuxfoundation:containerd"}
+- {products: [kubelet, kubernetes], cpe: "kubernetes:kubernetes"}
+- {products: [exim, exim4], cpe: "exim:exim"}
+- {products: [postfix], cpe: "postfix:postfix"}
+- {products: [redis, redis-server], cpe: "redis:redis"}
+- {products: [elasticsearch], cpe: "elastic:elasticsearch"}
+- {products: [jenkins], cpe: "jenkins:jenkins"}
+- {products: [gitlab], cpe: "gitlab:gitlab"}
+- {products: [confluence server, confluence], cpe: "atlassian:confluence_server"}
+- {products: [jira server, jira], vendors: [atlassian], cpe: "atlassian:jira_server"}
+- {products: [log4j, log4j-core], cpe: "apache:log4j"}
+- {products: [php], cpe: "php:php"}
+- {products: [vim, vim-enhanced], cpe: "vim:vim"}
+- {products: [cups], cpe: "openprinting:cups"}
+- {products: [zabbix agent, zabbix-agent, zabbix server], cpe: "zabbix:zabbix"}
+- {products: [microsoft exchange server, exchange server], cpe: "microsoft:exchange_server"}
+- {products: [microsoft .net runtime, .net runtime, .net core runtime], vendors: [microsoft], cpe: "microsoft:.net"}
